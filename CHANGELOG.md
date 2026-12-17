@@ -2,6 +2,22 @@
 
 ---
 
+## [1.1] — 2026-12-17
+
+### Changed
+- `grafana/unbound-full-v1.json` — replaced by the **live export v97** (30 panels; previously v78, 34 panels):
+  upstream panel renamed "🌐 Live résolutions upstream (DoT)" with an upstream-neutral description; cache-hits
+  panel description no longer names Quad9.
+- `README.md`, `RELEASE` — Quad9 references removed from the current description; Unbound now forwards to
+  DNS4EU Protective (Quad9 refuses France since 2026-11-24, EDE 18 "French legal constraints").
+
+### Removed
+- `alloy/pipelines.alloy` — `unbound_quad9` job (Quad9 server label): never deployed on the live Alloy
+  config, required `verbosity: 4`, 0 matching lines in Loki over 30 days.
+- Cache-hits panel — dead `labelsToFields.valueLabel = "quad9_server"` option (label absent from Loki).
+
+---
+
 ## [1.0] — 2026-04-25
 
 ### Added

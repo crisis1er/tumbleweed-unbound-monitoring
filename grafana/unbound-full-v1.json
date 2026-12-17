@@ -31,7 +31,7 @@
       },
       "id": 1,
       "panels": [],
-      "title": "\ud83d\udfe2 Vue d'ensemble",
+      "title": "\ud83d\udfe2 Vue d'ensemble Unbound",
       "type": "row"
     },
     {
@@ -41,8 +41,10 @@
       },
       "fieldConfig": {
         "defaults": {
-          "decimals": 0,
-          "mappings": [],
+          "color": {
+            "mode": "thresholds"
+          },
+          "noValue": "0",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -51,23 +53,139 @@
                 "value": 0
               }
             ]
-          },
-          "unit": "short"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Statut Unbound"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Uptime"
+              },
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "dark-green",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Req/s actuel"
+              },
+              {
+                "id": "unit",
+                "value": "reqps"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "blue",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "D"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Requ\u00eates rejet\u00e9es"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
+        "h": 8,
+        "w": 8,
         "x": 0,
         "y": 1
       },
-      "id": 2,
+      "id": 900,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "auto",
-        "orientation": "auto",
+        "orientation": "horizontal",
         "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
@@ -77,10 +195,9 @@
           "values": false
         },
         "showPercentChange": false,
-        "textMode": "auto",
+        "textMode": "value_and_name",
         "wideLayout": true
       },
-      "pluginVersion": "12.4.2",
       "targets": [
         {
           "datasource": {
@@ -90,59 +207,7 @@
           "expr": "unbound_up{job=\"unbound\"}",
           "instant": true,
           "refId": "A"
-        }
-      ],
-      "title": "Statut Unbound",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "decimals": 0,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "dark-green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "s"
         },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 4,
-        "y": 1
-      },
-      "id": 3,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "12.4.2",
-      "targets": [
         {
           "datasource": {
             "type": "prometheus",
@@ -150,257 +215,8 @@
           },
           "expr": "unbound_time_up_seconds_total{job=\"unbound\"}",
           "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Uptime",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "decimals": 0,
-          "mappings": [
-            {
-              "options": {
-                "0": {
-                  "color": "green",
-                  "text": "OK"
-                }
-              },
-              "type": "value"
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "red",
-                "value": 1
-              }
-            ]
-          },
-          "unit": "short"
+          "refId": "B"
         },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 8,
-        "y": 1
-      },
-      "id": 4,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "12.4.2",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          },
-          "expr": "sum(unbound_request_list_exceeded_total{job=\"unbound\"})",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Requ\u00eates rejet\u00e9es",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "decimals": 1,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "dark-blue",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "ms"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 12,
-        "y": 1
-      },
-      "id": 5,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "12.4.2",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          },
-          "expr": "unbound_recursion_time_seconds_avg{job=\"unbound\"} * 1000",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Latence Avg",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "decimals": 1,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "dark-purple",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "ms"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 16,
-        "y": 1
-      },
-      "id": 6,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "12.4.2",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          },
-          "expr": "unbound_recursion_time_seconds_median{job=\"unbound\"} * 1000",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Latence M\u00e9diane",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "decimals": 2,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "reqps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 20,
-        "y": 1
-      },
-      "id": 7,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "12.4.2",
-      "targets": [
         {
           "datasource": {
             "type": "prometheus",
@@ -408,24 +224,20 @@
           },
           "expr": "sum(rate(unbound_queries_total{job=\"unbound\"}[1m]))",
           "instant": true,
-          "refId": "A"
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "expr": "sum(unbound_request_list_exceeded_total{job=\"unbound\"})",
+          "instant": true,
+          "refId": "D"
         }
       ],
-      "title": "Req/s actuel",
+      "title": "\ud83d\udfe2 \u00c9tat & Sant\u00e9",
       "type": "stat"
-    },
-    {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 5
-      },
-      "id": 8,
-      "panels": [],
-      "title": "\ud83d\udcca Compteurs DNS",
-      "type": "row"
     },
     {
       "datasource": {
@@ -434,33 +246,147 @@
       },
       "fieldConfig": {
         "defaults": {
-          "decimals": 0,
-          "mappings": [],
+          "color": {
+            "mode": "thresholds"
+          },
+          "noValue": "0",
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
+                "color": "green",
                 "value": 0
               }
             ]
-          },
-          "unit": "short"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Total Requ\u00eates (depuis restart)"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "blue",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Cache Hits (depuis restart)"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Latence M\u00e9diane"
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "dark-purple",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "D"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Latence Avg"
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "dark-blue",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 4,
+        "h": 8,
         "w": 8,
-        "x": 0,
-        "y": 6
+        "x": 8,
+        "y": 1
       },
-      "id": 9,
+      "id": 901,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "auto",
-        "orientation": "auto",
+        "orientation": "horizontal",
         "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
@@ -470,10 +396,9 @@
           "values": false
         },
         "showPercentChange": false,
-        "textMode": "auto",
+        "textMode": "value_and_name",
         "wideLayout": true
       },
-      "pluginVersion": "12.4.2",
       "targets": [
         {
           "datasource": {
@@ -483,9 +408,36 @@
           "expr": "sum(unbound_queries_total{job=\"unbound\"})",
           "instant": true,
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "expr": "sum(unbound_cache_hits_total{job=\"unbound\"})",
+          "instant": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "expr": "unbound_recursion_time_seconds_median{job=\"unbound\"} * 1000",
+          "instant": true,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "expr": "unbound_recursion_time_seconds_avg{job=\"unbound\"} * 1000",
+          "instant": true,
+          "refId": "D"
         }
       ],
-      "title": "Total Requ\u00eates (depuis restart)",
+      "title": "\ud83d\udcca Volume & Performance",
       "type": "stat"
     },
     {
@@ -495,8 +447,10 @@
       },
       "fieldConfig": {
         "defaults": {
-          "decimals": 0,
-          "mappings": [],
+          "color": {
+            "mode": "thresholds"
+          },
+          "noValue": "0",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -505,92 +459,159 @@
                 "value": 0
               }
             ]
-          },
-          "unit": "short"
+          }
         },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 8,
-        "x": 8,
-        "y": 6
-      },
-      "id": 10,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "12.4.2",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          },
-          "expr": "sum(unbound_cache_hits_total{job=\"unbound\"})",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Cache Hits (depuis restart)",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "decimals": 0,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
               {
-                "color": "green",
-                "value": null
+                "id": "displayName",
+                "value": "Taux NXDOMAIN"
               },
               {
-                "color": "orange",
-                "value": 6
+                "id": "unit",
+                "value": "short"
               },
               {
-                "color": "red",
-                "value": 12
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 6
+                    },
+                    {
+                      "color": "red",
+                      "value": 12
+                    }
+                  ]
+                }
               }
             ]
           },
-          "unit": "short"
-        },
-        "overrides": []
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Taux SERVFAIL"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 6
+                    },
+                    {
+                      "color": "red",
+                      "value": 12
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "\ud83d\udeab Requ\u00eates bloqu\u00e9es (24h)"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "orange",
+                      "value": 50
+                    },
+                    {
+                      "color": "red",
+                      "value": 200
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "D"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "R\u00e9ponses DNSSEC S\u00e9curis\u00e9es"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 4,
+        "h": 8,
         "w": 8,
         "x": 16,
-        "y": 6
+        "y": 1
       },
-      "id": 11,
+      "id": 902,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "auto",
-        "orientation": "auto",
+        "orientation": "horizontal",
         "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
@@ -600,10 +621,9 @@
           "values": false
         },
         "showPercentChange": false,
-        "textMode": "auto",
+        "textMode": "value_and_name",
         "wideLayout": true
       },
-      "pluginVersion": "12.4.2",
       "targets": [
         {
           "datasource": {
@@ -613,67 +633,7 @@
           "expr": "sum(increase(unbound_answer_rcodes_total{job=\"unbound\", rcode=\"NXDOMAIN\"}[12h]))",
           "instant": true,
           "refId": "A"
-        }
-      ],
-      "title": "Taux NXDOMAIN",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "decimals": 0,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 6
-              },
-              {
-                "color": "red",
-                "value": 12
-              }
-            ]
-          },
-          "unit": "short"
         },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 8,
-        "x": 0,
-        "y": 10
-      },
-      "id": 12,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "12.4.2",
-      "targets": [
         {
           "datasource": {
             "type": "prometheus",
@@ -681,65 +641,8 @@
           },
           "expr": "sum(increase(unbound_answer_rcodes_total{job=\"unbound\", rcode=\"SERVFAIL\"}[12h]))",
           "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Taux SERVFAIL",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "efh5hkmfc1z40d"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "decimals": 0,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "orange",
-                "value": 50
-              },
-              {
-                "color": "red",
-                "value": 200
-              }
-            ]
-          },
-          "unit": "short"
+          "refId": "B"
         },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 8,
-        "x": 8,
-        "y": 10
-      },
-      "id": 13,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      },
-      "pluginVersion": "12.4.2",
-      "targets": [
         {
           "datasource": {
             "type": "loki",
@@ -747,60 +650,8 @@
           },
           "expr": "sum(count_over_time({job=\"unbound\"} |= \" redirect \" [24h]))",
           "queryType": "range",
-          "refId": "A"
-        }
-      ],
-      "title": "\ud83d\udeab Requ\u00eates bloqu\u00e9es (24h)",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "decimals": 0,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "short"
+          "refId": "C"
         },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 8,
-        "x": 16,
-        "y": 10
-      },
-      "id": 14,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "12.4.2",
-      "targets": [
         {
           "datasource": {
             "type": "prometheus",
@@ -808,10 +659,10 @@
           },
           "expr": "sum(unbound_answers_secure_total{job=\"unbound\"})",
           "instant": true,
-          "refId": "A"
+          "refId": "D"
         }
       ],
-      "title": "R\u00e9ponses DNSSEC S\u00e9curis\u00e9es",
+      "title": "\ud83d\udee1\ufe0f Erreurs & S\u00e9curit\u00e9",
       "type": "stat"
     },
     {
@@ -820,7 +671,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 14
+        "y": 9
       },
       "id": 15,
       "panels": [],
@@ -862,7 +713,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 15
+        "y": 10
       },
       "id": 16,
       "options": {
@@ -961,7 +812,7 @@
         "h": 8,
         "w": 16,
         "x": 8,
-        "y": 15
+        "y": 10
       },
       "id": 17,
       "options": {
@@ -1009,7 +860,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 23
+        "y": 18
       },
       "id": 18,
       "panels": [],
@@ -1082,7 +933,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 24
+        "y": 19
       },
       "id": 19,
       "options": {
@@ -1190,7 +1041,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 24
+        "y": 19
       },
       "id": 20,
       "options": {
@@ -1248,7 +1099,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 41
+        "y": 36
       },
       "id": 21,
       "panels": [],
@@ -1280,7 +1131,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 42
+        "y": 37
       },
       "id": 22,
       "options": {
@@ -1389,7 +1240,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 42
+        "y": 37
       },
       "id": 23,
       "options": {
@@ -1539,7 +1390,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 42
+        "y": 37
       },
       "id": 24,
       "options": {
@@ -1577,7 +1428,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 50
+        "y": 45
       },
       "id": 25,
       "panels": [],
@@ -1591,38 +1442,163 @@
       },
       "fieldConfig": {
         "defaults": {
-          "decimals": 0,
-          "mappings": [],
+          "color": {
+            "mode": "thresholds"
+          },
+          "noValue": "0",
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "S\u00e9curis\u00e9es (24h)"
               },
               {
-                "color": "red",
-                "value": 1
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    }
+                  ]
+                }
               }
             ]
           },
-          "unit": "short"
-        },
-        "overrides": []
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Bogus (12h)"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Taux validation"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 95
+                    },
+                    {
+                      "color": "green",
+                      "value": 99
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "D"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "NSEC agressif (24h)"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "blue",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 4,
+        "h": 8,
         "w": 8,
         "x": 0,
-        "y": 51
+        "y": 46
       },
-      "id": 26,
+      "id": 910,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "auto",
-        "orientation": "auto",
-        "percentChangeColorMode": "standard",
+        "orientation": "horizontal",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1630,25 +1606,44 @@
           "fields": "",
           "values": false
         },
-        "showPercentChange": false,
-        "textMode": "auto",
+        "textMode": "value_and_name",
         "wideLayout": true
       },
-      "pluginVersion": "12.4.2",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "PBFA97CFB590B2093"
           },
-          "editorMode": "code",
-          "expr": "sum(increase(unbound_answers_bogus{job=\"unbound\"}[12h])) + sum(increase(unbound_rrset_bogus_total{job=\"unbound\"}[12h]))",
-          "instant": true,
-          "range": false,
+          "expr": "sum(increase(unbound_answers_secure_total{job=\"unbound\"}[24h]))",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "expr": "sum(increase(unbound_answers_bogus{job=\"unbound\"}[12h])) + sum(increase(unbound_rrset_bogus_total{job=\"unbound\"}[12h]))",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "expr": "100 * sum(unbound_answers_secure_total{job=\"unbound\"}) / clamp_min(sum(unbound_answers_secure_total{job=\"unbound\"}) + sum(unbound_answers_bogus{job=\"unbound\"}) + sum(unbound_rrset_bogus_total{job=\"unbound\"}), 1)",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "expr": "sum(increase(unbound_query_aggressive_nsec{job=\"unbound\"}[24h]))",
+          "refId": "D"
         }
       ],
-      "title": "R\u00e9ponses Bogus DNSSEC",
+      "title": "\ud83d\udd10 \u00c9tat DNSSEC",
       "type": "stat"
     },
     {
@@ -1658,60 +1653,260 @@
       },
       "fieldConfig": {
         "defaults": {
-          "decimals": 0,
-          "mappings": [
-            {
-              "options": {
-                "0": {
-                  "color": "green",
-                  "index": 0,
-                  "text": "\u2705 OK \u2014 Aucune activit\u00e9 suspecte"
-                }
-              },
-              "type": "value"
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 15,
+            "lineWidth": 2,
+            "showPoints": "never",
+            "spanNulls": true
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
             },
-            {
-              "options": {
-                "from": 1,
-                "result": {
-                  "color": "red",
-                  "index": 1,
-                  "text": "\ud83d\udea8 ALERTE \u2014 Voir Live Bloqu\u00e9s"
-                },
-                "to": 999999
-              },
-              "type": "range"
-            }
-          ],
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "red",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 46
+      },
+      "id": 911,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "expr": "sum(rate(unbound_answers_secure_total{job=\"unbound\"}[5m])) * 60",
+          "legendFormat": "Secure/min",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "expr": "(sum(rate(unbound_answers_bogus{job=\"unbound\"}[5m])) + sum(rate(unbound_rrset_bogus_total{job=\"unbound\"}[5m]))) * 60",
+          "legendFormat": "Bogus/min",
+          "refId": "B"
+        }
+      ],
+      "title": "\ud83d\udcc8 Validation DNSSEC dans le temps",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "noValue": "0",
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Refus\u00e9es ACL (12h)"
               },
               {
-                "color": "red",
-                "value": 1
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    },
+                    {
+                      "color": "red",
+                      "value": 50
+                    }
+                  ]
+                }
               }
             ]
           },
-          "unit": "short"
-        },
-        "overrides": []
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "R\u00e9ponses non sollicit\u00e9es (12h)"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    },
+                    {
+                      "color": "red",
+                      "value": 100
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "\u00c9checs validation Loki (24h)"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "D"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Cookies valides (24h)"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "blue",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 4,
-        "w": 16,
-        "x": 8,
-        "y": 51
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 46
       },
-      "id": 27,
+      "id": 912,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1719,21 +1914,45 @@
           "fields": "",
           "values": false
         },
-        "textMode": "value_and_name"
+        "textMode": "value_and_name",
+        "wideLayout": true
       },
-      "pluginVersion": "12.4.2",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "PBFA97CFB590B2093"
           },
-          "expr": "sum(increase(unbound_unwanted_queries_total{job=\"unbound\"}[12h])) + sum(increase(unbound_unwanted_replies_total{job=\"unbound\"}[12h]))",
-          "instant": true,
+          "expr": "sum(increase(unbound_unwanted_queries_total{job=\"unbound\"}[12h]))",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "expr": "sum(increase(unbound_unwanted_replies_total{job=\"unbound\"}[12h]))",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "efh5hkmfc1z40d"
+          },
+          "expr": "sum(count_over_time({job=\"unbound\"} |~ \"validation failure|bogus\" [24h]))",
+          "queryType": "instant",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "expr": "sum(increase(unbound_queries_cookie_valid_total{job=\"unbound\"}[24h]))",
+          "refId": "D"
         }
       ],
-      "title": "\u26a0\ufe0f Activit\u00e9 suspecte",
+      "title": "\u26a0\ufe0f Anomalies & Hardening",
       "type": "stat"
     },
     {
@@ -1742,7 +1961,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 55
+        "y": 54
       },
       "id": 29,
       "panels": [],
@@ -1758,7 +1977,7 @@
         "h": 10,
         "w": 24,
         "x": 0,
-        "y": 56
+        "y": 55
       },
       "id": 30,
       "options": {
@@ -1795,7 +2014,7 @@
         "h": 10,
         "w": 24,
         "x": 0,
-        "y": 66
+        "y": 65
       },
       "id": 31,
       "options": {
@@ -1803,7 +2022,7 @@
         "enableInfiniteScrolling": false,
         "enableLogDetails": true,
         "showControls": false,
-        "showTime": false,
+        "showTime": true,
         "sortOrder": "Descending",
         "unwrappedColumns": false,
         "wrapLogMessage": false
@@ -1817,9 +2036,34 @@
           },
           "direction": "backward",
           "editorMode": "code",
-          "expr": "{job=\"unbound\"} |= \"] reply: \" |~ \"(NXDOMAIN|SERVFAIL|REFUSED)\" | regexp `\\] reply:\\s+(?P<client_ip>\\S+)\\s+(?P<domain>\\S+)\\s+(?P<rtype>\\S+)\\s+\\S+\\s+(?P<rcode>\\S+)\\s+\\S+\\s+(?P<cached>\\S+)` | line_format `{{.client_ip}}  {{.domain}}  [{{.rtype}}]  {{.rcode}}  cache={{if eq .cached \"1\"}}HIT{{else}}upstream{{end}}`",
+          "expr": "{job=\"unbound\"} |~ \"] (warning:|error:)\" | regexp `\\] (?P<level>warning|error):\\s+(?P<message>.+)` | line_format `\u26a0\ufe0f [{{.level}}] {{.message}}`",
+          "legendFormat": "Avertissements",
           "queryType": "range",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "efh5hkmfc1z40d"
+          },
+          "direction": "backward",
+          "editorMode": "code",
+          "expr": "{job=\"unbound\"} |= \"] info:\" |= \" redirect \" |~ `(cookiebot\\.com|bnc\\.lt|kochava\\.com|clevertap-prod\\.com|greatis\\.com|cookielaw\\.org|privacy-mgmt\\.com|zenaps\\.com|partnerstack\\.com|anrdoezrs\\.net|tkqlhce\\.com|s\\.youtube\\.com|xp\\.apple\\.com|ngfts\\.lge\\.com|redirect 192\\.168\\.)` | regexp `\\] info:\\s+(?P<domain>\\S+)\\s+redirect\\s+(?P<client>\\S+)\\s+\\S+\\s+(?P<qtype>\\S+)` | line_format `\ud83d\udd34 {{.client}} \u2192 {{.domain}} [{{.qtype}}]`",
+          "legendFormat": "Blocages applicatifs",
+          "queryType": "range",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "efh5hkmfc1z40d"
+          },
+          "direction": "backward",
+          "editorMode": "code",
+          "expr": "{job=\"unbound\"} |= \"] reply: \" |~ \"(NXDOMAIN|SERVFAIL|REFUSED)\" | regexp `\\] reply:\\s+(?P<client_ip>\\S+)\\s+(?P<domain>\\S+)\\s+(?P<rtype>\\S+)\\s+\\S+\\s+(?P<rcode>\\S+)\\s+\\S+\\s+(?P<cached>\\S+)` | line_format `{{.client_ip}}  {{.domain}}  [{{.rtype}}]  {{.rcode}}  cache={{if eq .cached \"1\"}}HIT{{else}}upstream{{end}}`",
+          "legendFormat": "Erreurs DNS",
+          "queryType": "range",
+          "refId": "C"
         }
       ],
       "title": "\u26a0\ufe0f Live erreurs DNS",
@@ -1830,12 +2074,12 @@
         "type": "loki",
         "uid": "efh5hkmfc1z40d"
       },
-      "description": "Requ\u00eates r\u00e9solues via Quad9 DoT \u2014 cache miss Unbound",
+      "description": "Requ\u00eates r\u00e9solues par un serveur amont DoT (DNS4EU Protective depuis le 2026-12-16) \u2014 cache miss Unbound",
       "gridPos": {
         "h": 10,
         "w": 24,
         "x": 0,
-        "y": 76
+        "y": 75
       },
       "id": 32,
       "options": {
@@ -1862,7 +2106,7 @@
           "refId": "A"
         }
       ],
-      "title": "\ud83c\udf10 Live r\u00e9solutions upstream (Quad9 DoT)",
+      "title": "\ud83c\udf10 Live r\u00e9solutions upstream (DoT)",
       "type": "logs"
     },
     {
@@ -1936,7 +2180,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 32
+        "y": 27
       },
       "id": 33,
       "options": {
@@ -1985,22 +2229,33 @@
         "type": "loki",
         "uid": "efh5hkmfc1z40d"
       },
+      "description": "Requ\u00eates DNS des clients 192.168.x.x uniquement. Chaque courbe = une VM ou un \u00e9quipement.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 10,
+            "lineWidth": 2
+          },
+          "unit": "reqpm"
+        },
+        "overrides": []
+      },
       "gridPos": {
         "h": 10,
         "w": 24,
         "x": 0,
-        "y": 86
+        "y": 85
       },
       "id": 34,
       "options": {
-        "dedupStrategy": "none",
-        "enableLogDetails": true,
-        "prettifyLogMessage": false,
-        "showCommonLabels": false,
-        "showLabels": false,
-        "showTime": true,
-        "sortOrder": "Descending",
-        "wrapLogMessage": false
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       },
       "targets": [
         {
@@ -2008,20 +2263,22 @@
             "type": "loki",
             "uid": "efh5hkmfc1z40d"
           },
-          "expr": "{job=\"unbound_local\"} | regexp `\\] reply:\\s+(?P<client_ip>\\S+)\\s+(?P<domain>\\S+)\\s+(?P<rtype>\\S+)\\s+\\S+\\s+(?P<rcode>\\S+)` | line_format `{{.client_ip}}  {{.domain}}  [{{.rtype}}]  {{.rcode}}`",
-          "legendFormat": "",
+          "editorMode": "code",
+          "expr": "sum by (client_ip) (rate({job=\"unbound_clients\"}[$__interval])) * 60",
+          "legendFormat": "{{client_ip}}",
+          "queryType": "range",
           "refId": "A"
         }
       ],
-      "title": "\ud83d\udda5\ufe0f Live r\u00e9solutions locales (sans Quad9)",
-      "type": "logs"
+      "title": "\ud83d\udce1 Activit\u00e9 DNS \u2014 clients r\u00e9seau (VMs / LAN)",
+      "type": "timeseries"
     },
     {
       "datasource": {
         "type": "loki",
         "uid": "efh5hkmfc1z40d"
       },
-      "description": "Requ\u00eates servies depuis le cache Unbound avec l'IP r\u00e9solue \u2014 sans Quad9, sans bloqu\u00e9s",
+      "description": "Requ\u00eates servies depuis le cache Unbound avec l'IP r\u00e9solue \u2014 sans amont, sans bloqu\u00e9s",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
@@ -2030,7 +2287,7 @@
         "h": 10,
         "w": 24,
         "x": 0,
-        "y": 96
+        "y": 95
       },
       "id": 35,
       "options": {
@@ -2058,12 +2315,673 @@
         {
           "id": "labelsToFields",
           "options": {
-            "mode": "columns",
-            "valueLabel": "quad9_server"
+            "mode": "columns"
           }
         }
       ],
       "type": "logs"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "efh5hkmfc1z40d"
+      },
+      "description": "Requ\u00eates DNS des clients r\u00e9seau (192.168.x.x). Seuls les enregistrements A sont affich\u00e9s \u2014 un domaine = une ligne. Rafale opensuse/rpmfind = mise \u00e0 jour zypper. Domaine inconnu = \u00e0 investiguer.",
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 105
+      },
+      "id": 36,
+      "options": {
+        "dedupStrategy": "exact",
+        "enableInfiniteScrolling": false,
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showControls": false,
+        "showLabels": false,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": false
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "efh5hkmfc1z40d"
+          },
+          "direction": "backward",
+          "editorMode": "code",
+          "expr": "{job=\"unbound_clients\", rtype=\"A\"} | regexp `query: \\S+ (?P<domain>\\S+)` | line_format \"{{.client_ip}}  {{.domain}}\"",
+          "queryType": "range",
+          "refId": "A"
+        }
+      ],
+      "title": "\ud83d\udda5\ufe0f Activit\u00e9 DNS \u2014 VMs / clients LAN",
+      "type": "logs"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "efh5hkmfc1z40d"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Domain"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#3ba0dbe0",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Client"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#3caa8ccc",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "lcd",
+                  "type": "gauge",
+                  "valueDisplayMode": "color"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#549b88cc",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 13,
+        "x": 0,
+        "y": 115
+      },
+      "id": 210,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "reducer": [],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Count"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "efh5hkmfc1z40d"
+          },
+          "expr": "sum by(domain, client) (count_over_time({dns=\"reply\"} | regexp `\\] reply:\\s+(?P<client>\\S+)\\s+(?P<domain>\\S+)\\s+\\S+\\s+\\S+\\s+NOERROR` [$__range]))",
+          "queryType": "instant",
+          "refId": "A"
+        }
+      ],
+      "title": "\u29c9 Top Client Queries",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "Value #A": 2,
+              "client": 1,
+              "domain": 0
+            },
+            "renameByName": {
+              "Value #A": "Count",
+              "client": "Client",
+              "domain": "Domain"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "efh5hkmfc1z40d"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Domain"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#af8762e0",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "lcd",
+                  "type": "gauge",
+                  "valueDisplayMode": "color"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#9781a8c7",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 11,
+        "x": 13,
+        "y": 115
+      },
+      "id": 211,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "reducer": [],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Count"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "efh5hkmfc1z40d"
+          },
+          "expr": "sum by(domain) (count_over_time({dns=\"block\"} | regexp `\\] info:\\s+(?P<domain>\\S+)\\s+redirect` [$__range]))",
+          "queryType": "instant",
+          "refId": "A"
+        }
+      ],
+      "title": "\u29c9 Top Blocked",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "Value #A": 1,
+              "domain": 0
+            },
+            "renameByName": {
+              "Value #A": "Count",
+              "domain": "Domain"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "efh5hkmfc1z40d"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Domain"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#3ba0dbe0",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Client"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#3caa8ccc",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Latency"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Cache"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 70
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "0": {
+                        "color": "#a76dabdb",
+                        "index": 1,
+                        "text": "\u2191"
+                      },
+                      "1": {
+                        "color": "#269963e0",
+                        "index": 0,
+                        "text": "\u25cf"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 60
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Time"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 162
+              },
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 13,
+        "x": 0,
+        "y": 127
+      },
+      "id": 212,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Time"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "efh5hkmfc1z40d"
+          },
+          "direction": "backward",
+          "expr": "{dns=\"reply\"} | regexp `\\] reply:\\s+(?P<client>\\S+)\\s+(?P<domain>\\S+)\\s+(?P<rtype>\\S+)\\s+\\S+\\s+NOERROR\\s+(?P<latency>\\S+)\\s+(?P<cached>\\S+)`",
+          "queryType": "range",
+          "refId": "A"
+        }
+      ],
+      "title": "\u29c9 Live Queries",
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "replace": false,
+            "source": "labels"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Line": true,
+              "dns": true,
+              "filename": true,
+              "job": true,
+              "labelTypes": true,
+              "labels": true,
+              "tsNs": true
+            },
+            "indexByName": {
+              "Time": 5,
+              "cached": 4,
+              "client": 1,
+              "domain": 0,
+              "latency": 3,
+              "rtype": 2
+            },
+            "renameByName": {
+              "cached": "Cache",
+              "client": "Client",
+              "domain": "Domain",
+              "latency": "Latency",
+              "rtype": "Type"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "efh5hkmfc1z40d"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Domain"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#af8762e0",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Client"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#3caa8ccc",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Time"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 162
+              },
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 11,
+        "x": 13,
+        "y": 127
+      },
+      "id": 213,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Time"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "efh5hkmfc1z40d"
+          },
+          "direction": "backward",
+          "expr": "{dns=\"block\"} | regexp `\\] info:\\s+(?P<domain>\\S+)\\s+redirect\\s+(?P<client>[^@\\s]+)@`",
+          "queryType": "range",
+          "refId": "A"
+        }
+      ],
+      "title": "\u29c9 Live Blocked",
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "replace": false,
+            "source": "labels"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Line": true,
+              "dns": true,
+              "filename": true,
+              "job": true,
+              "labelTypes": true,
+              "labels": true,
+              "tsNs": true
+            },
+            "indexByName": {
+              "Time": 2,
+              "client": 1,
+              "domain": 0
+            },
+            "renameByName": {
+              "client": "Client",
+              "domain": "Domain"
+            }
+          }
+        }
+      ],
+      "type": "table"
     }
   ],
   "preload": false,
@@ -2087,6 +3005,6 @@
   "timezone": "browser",
   "title": "Unbound DNS \u2013 Monitoring Complet",
   "uid": "unbound-full-v1",
-  "version": 78,
+  "version": 97,
   "weekStart": ""
 }

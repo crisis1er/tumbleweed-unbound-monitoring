@@ -1,16 +1,25 @@
 # RELEASE — tumbleweed-unbound-monitoring
 
-Version:  v1.0
-Date:     2026-04-25
+Version:  v1.1
+Date:     2026-12-17
 Platform: openSUSE Tumbleweed
-Unbound:  1.x (verbosity: 4 required)
+Unbound:  1.x (`verbosity: 1` is enough — the jobs read `log-replies` lines)
 Alloy:    v1.12+
 
 ---
 
 ## What's in this release
 
-### v1.0 — First production release
+### v1.1 — Upstream is no longer Quad9; repository aligned on the live stack
+
+- Unbound upstream is now **DNS4EU Protective** (DoT): Quad9 refuses every query from France since
+  2026-11-24 (EDE 18 "French legal constraints"). Dashboard texts no longer name Quad9.
+- `grafana/unbound-full-v1.json` — **live export v97, 30 panels** (was v78, 34 panels): upstream panel
+  renamed "Live résolutions upstream (DoT)", dead `valueLabel` option removed from the cache-hits panel.
+- `alloy/pipelines.alloy` — `unbound_quad9` job **removed**: it was never deployed on the live Alloy
+  config and needed `verbosity: 4` (0 matching lines in Loki over 30 days).
+
+### v1.0 — First production release (historical)
 
 **Alloy pipelines** (`alloy/pipelines.alloy`)
 - `unbound` — all raw log lines → Loki job="unbound"

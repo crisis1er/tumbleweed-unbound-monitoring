@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 // Source: all raw Unbound log lines → job="unbound"
 // Used by panels: Live Bloqués (30), Live erreurs DNS (31),
-//                 Live résolutions upstream Quad9 (32)
+//                 Live résolutions upstream DoT (32)
 // ─────────────────────────────────────────────────────────────
 local.file_match "unbound" {
   path_targets = [{"__path__" = "/var/log/unbound.log"}]
@@ -21,9 +21,9 @@ loki.source.file "unbound" {
 }
 
 // ─────────────────────────────────────────────────────────────
-// Pipeline: cache hits + blocked (latency=0, no Quad9)
+// Pipeline: cache hits + blocked (latency=0, no upstream)
 // → job="unbound_local"
-// Used by panel: Live résolutions locales sans Quad9 (34)
+// Used by panel: Live résolutions locales sans amont (34)
 // ─────────────────────────────────────────────────────────────
 local.file_match "unbound_local" {
   path_targets = [{"__path__" = "/var/log/unbound.log", "job" = "unbound_local"}]
@@ -50,7 +50,7 @@ loki.process "unbound_local_replies" {
     expression = "\\] reply: (?P<client_ip>\\S+) (?P<domain>\\S+) (?P<rtype>A|AAAA|CNAME|MX|TXT|PTR|SRV|NS) IN (?P<rcode>\\S+) (?P<latency>[0-9]+\\.[0-9]+)"
   }
 
-  // Drop Quad9 upstream resolutions (latency > 0)
+  // Drop upstream (DoT) resolutions (latency > 0)
   stage.drop {
     source     = "latency"
     expression = "^0\\.[0-9]*[1-9][0-9]*$|^[1-9]"
@@ -68,47 +68,6 @@ loki.process "unbound_local_replies" {
 loki.source.file "unbound_local" {
   targets    = local.file_match.unbound_local.targets
   forward_to = [loki.process.unbound_local_replies.receiver]
-
-  file_watch {
-    min_poll_frequency = "1s"
-    max_poll_frequency = "5s"
-  }
-}
-
-// ─────────────────────────────────────────────────────────────
-// Pipeline: Quad9 server used (IPv4/IPv6)
-// → job="unbound_quad9"  label: quad9_server
-// Used by panel: Serveurs Quad9 utilisés (35)
-// Requires: verbosity: 4 in unbound.conf
-// ─────────────────────────────────────────────────────────────
-local.file_match "unbound_quad9" {
-  path_targets = [{"__path__" = "/var/log/unbound.log", "job" = "unbound_quad9"}]
-}
-
-loki.process "unbound_quad9_replies" {
-  forward_to = [loki.write.default.receiver]
-
-  // Keep only "info: reply from <.> IP#853" lines
-  stage.match {
-    selector = "{job=\"unbound_quad9\"} !~ \"] info: reply from <\\.> \""
-    action   = "drop"
-  }
-
-  // Extract Quad9 server IP
-  stage.regex {
-    expression = "\\] info: reply from <\\.>\\s+(?P<quad9_server>[^#\\s]+)#"
-  }
-
-  stage.labels {
-    values = {
-      "quad9_server" = "quad9_server",
-    }
-  }
-}
-
-loki.source.file "unbound_quad9" {
-  targets    = local.file_match.unbound_quad9.targets
-  forward_to = [loki.process.unbound_quad9_replies.receiver]
 
   file_watch {
     min_poll_frequency = "1s"

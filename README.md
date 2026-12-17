@@ -13,9 +13,8 @@ Prometheus metrics, Loki log pipelines, Grafana dashboard, and a cache enrichmen
 | DNS query rates, cache hit/miss, DNSSEC, SERVFAIL, NXDOMAIN | unbound_exporter (:9167) | Prometheus |
 | Blocked domains (OISD/custom-blocks) | `/var/log/unbound.log` | Loki / Alloy |
 | DNS errors (NXDOMAIN, SERVFAIL, REFUSED) | `/var/log/unbound.log` | Loki / Alloy |
-| Upstream Quad9 resolutions | `/var/log/unbound.log` | Loki / Alloy |
+| Upstream DoT resolutions (cache misses) | `/var/log/unbound.log` | Loki / Alloy |
 | Cache hits with resolved IPs | `/var/log/unbound_cache_hits.log` | Loki / Alloy |
-| Quad9 server used (IPv4/IPv6) | `/var/log/unbound.log` | Loki / Alloy |
 
 ---
 
@@ -50,8 +49,7 @@ tumbleweed-unbound-monitoring/
 | Job (Loki) | Source | Content |
 |---|---|---|
 | `unbound` | `/var/log/unbound.log` | All raw lines — used by panels blocked/errors/upstream |
-| `unbound_local` | `/var/log/unbound.log` | `reply:` with latency=0 only (cache hits + blocked, no Quad9) |
-| `unbound_quad9` | `/var/log/unbound.log` | `info: reply from <.>` only — label `quad9_server` |
+| `unbound_local` | `/var/log/unbound.log` | `reply:` with latency=0 only (cache hits + blocked, no upstream) |
 | `unbound_cache_hits` | `/var/log/unbound_cache_hits.log` | Cache hits enriched with resolved IPs (from script) |
 
 ---
@@ -82,10 +80,11 @@ Key panels:
 | Activité suspecte | stat | unwanted queries increase([12h]) |
 | Live Bloqués | logs | Blocked domains (OISD + custom) |
 | Live erreurs DNS | logs | NXDOMAIN, SERVFAIL, REFUSED with client IP |
-| Live résolutions upstream | logs | Quad9 upstream resolutions |
-| Live résolutions locales | logs | Cache hits + blocked (without Quad9) |
-| Cache hits — IPs résolues | logs | Enriched cache hits with resolved IPs |
-| Serveurs Quad9 utilisés | bargauge | IPv4/IPv6 Quad9 server distribution |
+| Live résolutions upstream (DoT) | logs | Upstream DoT resolutions (cache misses, latency > 0) |
+| Live résolutions locales | logs | Cache hits + blocked (no upstream) |
+| Cache hits — IPs résolues par Unbound | logs | Enriched cache hits with resolved IPs |
+
+> Dashboard JSON = live export **v97** (2026-12-17). Panels added in Grafana since v78 (e.g. 900–902, 910–912) are in the JSON but not yet described in this table.
 
 ---
 
